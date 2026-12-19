@@ -1,11 +1,22 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyDmDNgM7NHLpy3bVb_srkJtvpSCzLC1FiI',
+  authDomain: 'gen-lang-client-0409157972.firebaseapp.com',
+  projectId: 'gen-lang-client-0409157972',
+  storageBucket: 'gen-lang-client-0409157972.firebasestorage.app',
+  messagingSenderId: '1041671347956',
+  appId: '1:1041671347956:web:fe81662f622c5ca76f88a1',
+};
+
+export const FIRESTORE_DATABASE_ID =
+  'ai-studio-android-lanteram-b2ba76c7-3485-4288-8f96-900078385130';
 
 const app = initializeApp(firebaseConfig);
 
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app, FIRESTORE_DATABASE_ID);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });

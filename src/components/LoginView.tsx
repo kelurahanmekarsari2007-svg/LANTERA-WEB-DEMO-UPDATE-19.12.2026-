@@ -123,7 +123,7 @@ export function LoginView() {
             {OFFICE_INFO.tagline}
           </h1>
           <p className="text-sm sm:text-base text-white/80 max-w-md leading-relaxed">
-            Layanan Administrasi Terpadu Kelurahan Mekarsari untuk pengajuan 12 jenis surat resmi, verifikasi RT & RW, dan pemantauan berkas secara langsung.
+            Layanan Administrasi Terpadu Kelurahan Mekarsari.
           </p>
 
           <div className="hidden lg:grid grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs">
@@ -287,13 +287,6 @@ export function LoginView() {
             </svg>
             <span>{googleLoading ? 'Menghubungkan Google...' : 'Masuk dengan Akun Google'}</span>
           </button>
-
-          <p className="mt-4 text-center text-xs text-[#4B5B71] dark:text-[#9DB0CA] leading-relaxed">
-            Untuk <strong className="text-[#111B2B] dark:text-[#EDF2F9]">Warga</strong>,{' '}
-            <strong className="text-[#111B2B] dark:text-[#EDF2F9]">Admin</strong>,{' '}
-            <strong className="text-[#111B2B] dark:text-[#EDF2F9]">Supervisor</strong>,{' '}
-            <strong className="text-[#111B2B] dark:text-[#EDF2F9]">Front Office</strong>, serta Ketua RT/RW yang sudah aktif.
-          </p>
 
           <div className="mt-6 flex items-center justify-center gap-2 text-[11px] text-[#4B5B71] dark:text-[#9DB0CA]">
             <ShieldCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />

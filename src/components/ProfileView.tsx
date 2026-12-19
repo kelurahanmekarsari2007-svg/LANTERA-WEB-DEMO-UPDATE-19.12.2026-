@@ -24,6 +24,8 @@ export function ProfileView() {
   const [rt, setRt] = useState(userProfile?.rt || '001');
   const [soundEnabled, setSoundEnabled] = useState(userProfile?.soundEnabled ?? true);
   const [saving, setSaving] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [msg, setMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   const rwOptions = TERRITORY_MAP[lingkungan] || TERRITORY_MAP[LINGKUNGAN_LIST[0]];
@@ -77,7 +79,7 @@ export function ProfileView() {
       </div>
 
       {/* Account Header Card */}
-      <div className="bg-white dark:bg-[#0E1C36] border border-[#CFD8E5] dark:border-[#23385B] rounded-2xl p-5 flex items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#0E1C36] border border-[#CFD8E5] dark:border-[#23385B] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           {firebaseUser?.photoURL ? (
             <img
@@ -99,13 +101,43 @@ export function ProfileView() {
             </p>
           </div>
         </div>
-        <button
-          onClick={signOut}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#C0262D]/40 text-[#C0262D] dark:text-[#FF7D82] text-xs font-semibold hover:bg-[#FDE0E1] dark:hover:bg-[#3E1216] shrink-0"
-        >
-          <LogOut className="w-4 h-4" />
-          Keluar
-        </button>
+        {confirmLogout ? (
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={loggingOut}
+              onClick={() => setConfirmLogout(false)}
+              className="min-h-[40px] px-3.5 rounded-xl border border-[#CFD8E5] dark:border-[#23385B] text-xs font-semibold text-[#4B5B71] dark:text-[#9DB0CA]"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              disabled={loggingOut}
+              onClick={async () => {
+                setLoggingOut(true);
+                try {
+                  await signOut();
+                } finally {
+                  setLoggingOut(false);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#C0262D] hover:bg-[#A31E24] disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap shrink-0"
+            >
+              <LogOut className="w-4 h-4" />
+              {loggingOut ? 'Keluar...' : 'Ya, Keluar'}
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmLogout(true)}
+            className="inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#C0262D]/40 text-[#C0262D] dark:text-[#FF7D82] text-xs font-semibold hover:bg-[#FDE0E1] dark:hover:bg-[#3E1216] whitespace-nowrap shrink-0"
+          >
+            <LogOut className="w-4 h-4" />
+            Keluar (Logout)
+          </button>
+        )}
       </div>
 
       {/* Preferences */}

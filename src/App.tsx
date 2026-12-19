@@ -7,6 +7,7 @@ import {
   Home,
   Info,
   LayoutDashboard,
+  LogOut,
   MessageCircle,
   Moon,
   Phone,
@@ -41,15 +42,27 @@ interface NavTab {
 }
 
 function AppShell() {
-  const { firebaseUser, authReady, roleLoading, role, staffRole, userProfile } = useAuth();
+  const { firebaseUser, authReady, roleLoading, role, staffRole, userProfile, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
   const [activeTab, setActiveTab] = useState<string>('beranda');
   const [teraOpen, setTeraOpen] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [toast, setToast] = useState<NotificationItem | null>(null);
+
+  const handleConfirmLogout = useCallback(async () => {
+    setLoggingOut(true);
+    try {
+      await signOut();
+      setLogoutConfirmOpen(false);
+    } finally {
+      setLoggingOut(false);
+    }
+  }, [signOut]);
 
   useEffect(() => {
     if (!firebaseUser || roleLoading) return;
@@ -198,10 +211,17 @@ function AppShell() {
           </button>
           <button
             onClick={toggleTheme}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-[#CFD8E5] dark:border-[#23385B] text-xs font-semibold text-[#4B5B71] dark:text-[#9DB0CA]"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-[#CFD8E5] dark:border-[#23385B] text-xs font-semibold text-[#4B5B71] dark:text-[#9DB0CA] hover:bg-[#F0F4F9] dark:hover:bg-[#142544]"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-[#F4A800]" /> : <Moon className="w-4 h-4" />}
             <span>{theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}</span>
+          </button>
+          <button
+            onClick={() => setLogoutConfirmOpen(true)}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-[#C0262D]/35 text-xs font-semibold text-[#C0262D] dark:text-[#FF7D82] hover:bg-[#FDE0E1] dark:hover:bg-[#3E1216] transition-colors"
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            <span>Keluar</span>
           </button>
         </div>
       </aside>
@@ -270,10 +290,18 @@ function AppShell() {
             </button>
             <button
               onClick={() => setTeraOpen(true)}
-              className="lg:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#0E7C5B] text-white text-xs font-semibold"
+              className="lg:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#0E7C5B] text-white text-xs font-semibold whitespace-nowrap shrink-0"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Tera</span>
+            </button>
+            <button
+              onClick={() => setLogoutConfirmOpen(true)}
+              aria-label="Keluar dari akun"
+              title="Keluar"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-[#C0262D] dark:text-[#FF7D82] hover:bg-[#FDE0E1] dark:hover:bg-[#3E1216] transition-colors shrink-0"
+            >
+              <LogOut className="w-4 h-4" />
             </button>
           </div>
         </header>
@@ -380,6 +408,56 @@ function AppShell() {
         onClose={() => setWelcomeOpen(false)}
         userName={userProfile?.displayName}
       />
+
+      {/* Logout Confirmation Modal */}
+      {logoutConfirmOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081936]/55 backdrop-blur-sm p-4"
+          onClick={() => !loggingOut && setLogoutConfirmOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl bg-white dark:bg-[#0E1C36] border border-[#CFD8E5] dark:border-[#23385B] p-5 space-y-4 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#FDE0E1] dark:bg-[#3E1216] text-[#C0262D] dark:text-[#FF7D82] flex items-center justify-center shrink-0">
+                <LogOut className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-[#102A54] dark:text-white">
+                  Keluar dari Akun?
+                </h3>
+                <p className="text-xs text-[#4B5B71] dark:text-[#9DB0CA] mt-1">
+                  Anda sedang masuk sebagai{' '}
+                  <span className="font-semibold text-[#102A54] dark:text-white break-all">
+                    {firebaseUser.email}
+                  </span>{' '}
+                  ({ROLE_LABELS[role]}).
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={() => setLogoutConfirmOpen(false)}
+                className="min-h-[40px] px-4 rounded-xl border border-[#CFD8E5] dark:border-[#23385B] text-xs font-semibold text-[#4B5B71] dark:text-[#9DB0CA] hover:bg-[#F0F4F9] dark:hover:bg-[#142544]"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={handleConfirmLogout}
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#C0262D] hover:bg-[#A31E24] disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                {loggingOut ? 'Keluar...' : 'Ya, Keluar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
