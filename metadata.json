@@ -1,0 +1,6 @@
+{
+  "name": "LANTERA MEKARSARI",
+  "description": "Layanan Administrasi Terpadu Kelurahan Mekarsari, Kec. Banjar, Kota Banjar, Jawa Barat — pengajuan surat, verifikasi RT/RW, dan asisten AI Tera.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna dan biodata autofill warga Kelurahan Mekarsari.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "nik": { "type": "string", "maxLength": 20 },
+        "noKk": { "type": "string", "maxLength": 20 },
+        "tempatLahir": { "type": "string", "maxLength": 80 },
+        "tanggalLahir": { "type": "string", "maxLength": 20 },
+        "jenisKelamin": { "type": "string", "maxLength": 20 },
+        "agama": { "type": "string", "maxLength": 30 },
+        "pekerjaan": { "type": "string", "maxLength": 80 },
+        "statusPerkawinan": { "type": "string", "maxLength": 40 },
+        "alamat": { "type": "string", "maxLength": 240 },
+        "lingkungan": { "type": "string", "maxLength": 40 },
+        "rw": { "type": "string", "maxLength": 10 },
+        "rt": { "type": "string", "maxLength": 10 },
+        "noHp": { "type": "string", "maxLength": 25 },
+        "soundEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "RoleGrant": {
+      "title": "RoleGrant",
+      "description": "Dokumen pemberian hak akses Admin, Front Office, atau Supervisor.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "grantedBy", "grantedAt"]
+    },
+    "OfficialDirectory": {
+      "title": "OfficialDirectory",
+      "description": "Direktori pejabat Ketua RT dan Ketua RW se-Kelurahan Mekarsari (admin-only).",
+      "type": "object",
+      "properties": {
+        "kodeWilayah": { "type": "string", "maxLength": 20, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jenis": { "type": "string", "enum": ["rt", "rw"] },
+        "lingkungan": { "type": "string", "maxLength": 40 },
+        "rw": { "type": "string", "maxLength": 3 },
+        "rt": { "type": "string", "maxLength": 3 },
+        "namaPejabat": { "type": "string", "maxLength": 120 },
+        "noHp": { "type": "string", "maxLength": 25 },
+        "username": { "type": "string", "maxLength": 30 },
+        "activeInviteId": { "type": "string", "maxLength": 64 },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "linkedEmail": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["belum_diatur", "menunggu_aktivasi", "aktif", "dicabut"] },
+        "firstLoginAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "loginCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kodeWilayah", "jenis", "lingkungan", "rw", "rt", "username", "status", "updatedAt"]
+    },
+    "OfficialInvite": {
+      "title": "OfficialInvite",
+      "description": "Invite single-use ber-key SHA-256(UPPER(username):password) untuk aktivasi Ketua RT/RW.",
+      "type": "object",
+      "properties": {
+        "inviteId": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "kodeWilayah": { "type": "string", "maxLength": 20 },
+        "jenis": { "type": "string", "enum": ["rt", "rw"] },
+        "lingkungan": { "type": "string", "maxLength": 40 },
+        "rw": { "type": "string", "maxLength": 3 },
+        "rt": { "type": "string", "maxLength": 3 },
+        "username": { "type": "string", "maxLength": 30 },
+        "used": { "type": "boolean" },
+        "usedByUid": { "type": "string", "maxLength": 128 },
+        "usedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteId", "kodeWilayah", "jenis", "lingkungan", "rw", "rt", "username", "used", "createdBy", "createdAt"]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "Binding otoritatif wilayah RT/RW ke UID akun Google dan telemetry login.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["rt", "rw"] },
+        "kodeWilayah": { "type": "string", "maxLength": 20 },
+        "lingkungan": { "type": "string", "maxLength": 40 },
+        "rw": { "type": "string", "maxLength": 3 },
+        "rt": { "type": "string", "maxLength": 3 },
+        "username": { "type": "string", "maxLength": 30 },
+        "inviteId": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "firstLoginAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "loginCount": { "type": "number" }
+      },
+      "required": ["uid", "role", "kodeWilayah", "lingkungan", "rw", "rt", "username", "inviteId", "email", "displayName", "firstLoginAt", "lastLoginAt", "loginCount"]
+    },
+    "OfficeSettings": {
+      "title": "OfficeSettings",
+      "description": "Pengaturan metadata kantor, jam pelayanan, pejabat penandatangan, dan counter nomor surat.",
+      "type": "object",
+      "properties": {
+        "officeName": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "frontOfficeEmail": { "type": "string", "maxLength": 160 },
+        "website": { "type": "string", "maxLength": 160 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "hoursMonThu": { "type": "string", "maxLength": 80 },
+        "hoursFri": { "type": "string", "maxLength": 80 },
+        "hoursNote": { "type": "string", "maxLength": 160 },
+        "defaultSignerId": { "type": "string", "maxLength": 40 },
+        "signers": { "type": "array" },
+        "counters": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["officeName", "address", "defaultSignerId", "updatedAt"]
+    },
+    "Citizen": {
+      "title": "Citizen",
+      "description": "Database kependudukan Kelurahan Mekarsari (admin-only).",
+      "type": "object",
+      "properties": {
+        "nik": { "type": "string", "maxLength": 20 },
+        "noKk": { "type": "string", "maxLength": 20 },
+        "nama": { "type": "string", "maxLength": 120 },
+        "tempatLahir": { "type": "string", "maxLength": 80 },
+        "tanggalLahir": { "type": "string", "maxLength": 20 },
+        "jenisKelamin": { "type": "string", "maxLength": 20 },
+        "agama": { "type": "string", "maxLength": 30 },
+        "pekerjaan": { "type": "string", "maxLength": 80 },
+        "statusPerkawinan": { "type": "string", "maxLength": 40 },
+        "alamat": { "type": "string", "maxLength": 240 },
+        "lingkungan": { "type": "string", "maxLength": 40 },
+        "rw": { "type": "string", "maxLength": 3 },
+        "rt": { "type": "string", "maxLength": 3 },
+        "noHp": { "type": "string", "maxLength": 25 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nik", "nama", "lingkungan", "rw", "rt", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Data pengajuan surat administrasi Kelurahan Mekarsari beserta alur verifikasi RT/RW/FO/Supervisor.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "maxLength": 30 },
+        "serviceCode": { "type": "string", "maxLength": 10 },
+        "serviceName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 40 },
+        "letterPrefix": { "type": "string", "maxLength": 20 },
+        "letterNumber": { "type": "string", "maxLength": 80 },
+        "signerId": { "type": "string", "maxLength": 40 },
+        "status": {
+          "type": "string",
+          "enum": ["MENUNGGU_RT", "MENUNGGU_RW", "MENUNGGU", "MENUNGGU_SUPERVISOR", "DIPROSES", "DISETUJUI", "SELESAI", "DITOLAK"]
+        },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByEmail": { "type": "string", "maxLength": 160 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdByRole": { "type": "string", "enum": ["warga", "front_office", "admin"] },
+        "lingkungan": { "type": "string", "maxLength": 40 },
+        "rw": { "type": "string", "maxLength": 3 },
+        "rt": { "type": "string", "maxLength": 3 },
+        "applicantName": { "type": "string", "maxLength": 120 },
+        "applicantNik": { "type": "string", "maxLength": 20 },
+        "applicantKk": { "type": "string", "maxLength": 20 },
+        "applicantPhone": { "type": "string", "maxLength": 25 },
+        "applicantAddress": { "type": "string", "maxLength": 240 },
+        "formData": { "type": "object" },
+        "statementAccepted": { "type": "boolean" },
+        "rtVerified": { "type": "boolean" },
+        "rtVerifiedBy": { "type": "string", "maxLength": 120 },
+        "rtVerifiedAt": { "type": "string", "format": "date-time" },
+        "rtStatementAccepted": { "type": "boolean" },
+        "rtNote": { "type": "string", "maxLength": 400 },
+        "rwVerified": { "type": "boolean" },
+        "rwVerifiedBy": { "type": "string", "maxLength": 120 },
+        "rwVerifiedAt": { "type": "string", "format": "date-time" },
+        "rwStatementAccepted": { "type": "boolean" },
+        "rwNote": { "type": "string", "maxLength": 400 },
+        "bypassed": { "type": "boolean" },
+        "bypassReason": { "type": "string", "maxLength": 400 },
+        "bypassBy": { "type": "string", "maxLength": 120 },
+        "statusNote": { "type": "string", "maxLength": 400 },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "attachmentSlots": { "type": "array" },
+        "statusHistory": { "type": "array" },
+        "printCount": { "type": "number" },
+        "lastPrintedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "trackingCode",
+        "serviceCode",
+        "serviceName",
+        "category",
+        "letterPrefix",
+        "signerId",
+        "status",
+        "createdByUid",
+        "createdByEmail",
+        "createdByName",
+        "createdByRole",
+        "lingkungan",
+        "rw",
+        "rt",
+        "applicantName",
+        "applicantNik",
+        "statementAccepted",
+        "rtVerified",
+        "rwVerified",
+        "bypassed",
+        "printCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubmissionAttachment": {
+      "title": "SubmissionAttachment",
+      "description": "Lampiran foto berkas persyaratan terkompresi (~480KB max base64).",
+      "type": "object",
+      "properties": {
+        "slotId": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "maxLength": 100 },
+        "mimeType": { "type": "string", "maxLength": 50 },
+        "dataUrl": { "type": "string", "maxLength": 750000 },
+        "sizeBytes": { "type": "number" },
+        "uploadedByUid": { "type": "string", "maxLength": 128 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotId", "label", "mimeType", "dataUrl", "sizeBytes", "uploadedByUid", "uploadedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna & biodata autofill warga."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/RoleGrant" },
+      "description": "Daftar delegated admin Kelurahan (dikelola Primary Admin)."
+    },
+    "/frontOffices/{userId}": {
+      "schema": { "$ref": "#/entities/RoleGrant" },
+      "description": "Daftar petugas Front Office tambahan (dikelola Primary Admin)."
+    },
+    "/supervisors/{userId}": {
+      "schema": { "$ref": "#/entities/RoleGrant" },
+      "description": "Daftar Supervisor Front Office (dikelola Primary Admin)."
+    },
+    "/officials/{kodeWilayah}": {
+      "schema": { "$ref": "#/entities/OfficialDirectory" },
+      "description": "Direktori 25 RW & 99 RT Kelurahan Mekarsari (admin-only)."
+    },
+    "/officialInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/OfficialInvite" },
+      "description": "Undangan single-use SHA-256 aktivasi Ketua RT/RW."
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Binding otoritatif wilayah RT/RW ke UID Google beserta telemetry login."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/OfficeSettings" },
+      "description": "Pengaturan resmi kantor, penandatangan, dan counter nomor surat."
+    },
+    "/citizens/{citizenId}": {
+      "schema": { "$ref": "#/entities/Citizen" },
+      "description": "Database warga Kelurahan Mekarsari (admin-only)."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Seluruh permohonan layanan surat warga & Front Office."
+    },
+    "/submissions/{submissionId}/attachments/{slotId}": {
+      "schema": { "$ref": "#/entities/SubmissionAttachment" },
+      "description": "Subkoleksi foto lampiran terkompresi per slot persyaratan."
+    }
+  }
+}
